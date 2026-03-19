@@ -1,0 +1,20 @@
+{
+  "pipelines": [
+    {
+      "name": "test-pipline",
+      "url": "http://localhost:8080/job/test-pipline/"
+    },
+    {
+      "name": "test-pipline-health-check",
+      "url": "http://localhost:8080/job/test-pipline-health-check/"
+    },
+    {
+      "name": "test-cart",
+      "url": "http://localhost:8080/job/test-cart/"
+    },
+    {
+      "name": "test-UI",
+      "url": "http://localhost:8080/job/test-UI/"
+    }
+  ]
+}

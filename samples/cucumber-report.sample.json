@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Checkout Feature",
+    "elements": [
+      {
+        "name": "User places order successfully",
+        "line": 12,
+        "steps": [
+          {
+            "name": "Given user has items in cart",
+            "result": {
+              "status": "passed"
+            }
+          },
+          {
+            "name": "When user submits checkout",
+            "result": {
+              "status": "failed",
+              "error_message": "TimeoutError: checkout API did not respond within 10s"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Login Feature",
+    "elements": [
+      {
+        "name": "User login with valid credentials",
+        "line": 8,
+        "steps": [
+          {
+            "name": "Given user is on login page",
+            "result": {
+              "status": "passed"
+            }
+          },
+          {
+            "name": "Then user sees dashboard",
+            "result": {
+              "status": "failed",
+              "error_message": "NoSuchElementException: element not found for selector '#dashboard-header'"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

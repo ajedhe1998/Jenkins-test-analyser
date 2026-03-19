@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="HSBC mark">
+  <rect width="56" height="56" rx="6" fill="#ffffff"/>
+  <polygon points="28,4 10,22 46,22" fill="#db0011"/>
+  <polygon points="28,52 10,34 46,34" fill="#db0011"/>
+  <polygon points="4,28 22,10 22,46" fill="#db0011"/>
+  <polygon points="52,28 34,10 34,46" fill="#db0011"/>
+  <rect x="0.75" y="0.75" width="54.5" height="54.5" rx="5.25" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
+</svg>

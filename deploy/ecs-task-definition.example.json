@@ -1,0 +1,109 @@
+{
+  "family": "jenkins-test-analyzer",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/jenkins-analyzer-backend:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "APP_ENV",
+          "value": "production"
+        },
+        {
+          "name": "BACKEND_HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "name": "BACKEND_PORT",
+          "value": "8000"
+        },
+        {
+          "name": "FRONTEND_ORIGIN",
+          "value": "https://<your-frontend-domain>"
+        },
+        {
+          "name": "JENKINS_BASE_URL",
+          "value": "https://<your-jenkins-host>"
+        },
+        {
+          "name": "JENKINS_JOB_NAME",
+          "value": "test-pipline"
+        },
+        {
+          "name": "JENKINS_REPORT_PATH",
+          "value": "cucumber-report.json"
+        },
+        {
+          "name": "JENKINS_VERIFY_SSL",
+          "value": "true"
+        },
+        {
+          "name": "PIPELINES_CONFIG_PATH",
+          "value": "config/pipelines.json"
+        },
+        {
+          "name": "AI_PROVIDER",
+          "value": "openai"
+        },
+        {
+          "name": "AI_MODEL",
+          "value": "gpt-4.1-mini"
+        },
+        {
+          "name": "AI_BASE_URL",
+          "value": "https://api.openai.com/v1"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "AI_API_KEY",
+          "valueFrom": "arn:aws:ssm:<AWS_REGION>:<ACCOUNT_ID>:parameter/jenkins-analyzer/ai-api-key"
+        },
+        {
+          "name": "JENKINS_USERNAME",
+          "valueFrom": "arn:aws:ssm:<AWS_REGION>:<ACCOUNT_ID>:parameter/jenkins-analyzer/jenkins-username"
+        },
+        {
+          "name": "JENKINS_API_TOKEN",
+          "valueFrom": "arn:aws:ssm:<AWS_REGION>:<ACCOUNT_ID>:parameter/jenkins-analyzer/jenkins-api-token"
+        }
+      ]
+    },
+    {
+      "name": "frontend",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/jenkins-analyzer-frontend:latest",
+      "essential": true,
+      "dependsOn": [
+        {
+          "containerName": "backend",
+          "condition": "START"
+        }
+      ],
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "BACKEND_URL",
+          "value": "http://127.0.0.1:8000"
+        }
+      ]
+    }
+  ]
+}
